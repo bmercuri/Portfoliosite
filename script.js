@@ -570,7 +570,7 @@
   // BRANDS MARQUEE
   // ====================================================================
   function initMarquee() {
-    const list = ['Crocs', 'Under Armour', 'Agora', 'Craftsy', 'Lectric eBikes', 'Regis Corp', 'Caris', 'Burke', 'Tag Heuer'];
+    const list = ['Crocs', 'Under Armour', 'Agora', 'Craftsy', 'Lectric eBikes', 'Regis Corp', 'Caris', 'Burke', 'Meals on Wheels'];
     const seq = [...list, ...list];
     const mq = document.getElementById('marquee');
     mq.innerHTML = seq.map(b =>
