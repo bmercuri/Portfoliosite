@@ -320,7 +320,7 @@
         narrative: {
           head: 'Owned design across both the product and the brand — for a compliance company trusted by 30,000+ businesses worldwide.',
           body: [
-            'Led marketing and app design simultaneously at the world's largest FDA compliance company — directing the public-facing site and the core SaaS platform used by importers and exporters across 175+ countries. Built both teams from 0, established design systems, and ensured every touchpoint — from first click to daily dashboard — felt coherent and trustworthy. weeks to 4 days.'
+            'Led marketing and app design simultaneously at the worlds largest FDA compliance company — directing the public-facing site and the core SaaS platform used by importers and exporters across 175+ countries. Built both teams from 0, established design systems, and ensured every touchpoint — from first click to daily dashboard — felt coherent and trustworthy. weeks to 4 days.'
           ],
           kvs: [
             ['TEAM GREW', '0 → 4 designers'],
