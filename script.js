@@ -287,8 +287,8 @@
           ]
         },
         screens: [
-          { src: 'assets/burke-roles.png', label: 'USER ROLES · /admin/users' },
-          { src: 'assets/burke-roles-2.png', label: 'ROLE BUNDLES · /admin/roles' }
+          { src: 'assets/Burke.png', label: 'USER ROLES · /admin/roles' },
+          { src: 'assets/Burke-2.png', label: 'ROLE BUNDLES · /admin/users' }
         ],
         tags: ['Admin', 'Permissions', 'B2B']
       }
@@ -309,24 +309,30 @@
             ['Email CTR', '+34%']
           ]
         },
+        screens: [
+          { src: 'assets/lectric.png', label: 'Marketing · /site/redesign' },
+        ],
         tags: ['Ecommerce', 'CRO', 'Brand']
       },
       {
-        id: 'crocs', idx: '06', title: 'Crocs — global campaign systems',
-        role: 'Marketing Designer', meta: '2014 — 2018',
+        id: 'Registrar', idx: '06', title: 'Registrar Corp — design leadership',
+        role: 'Design Director', meta: '2019 — 2022',
         narrative: {
-          head: 'Built the toolkits that let regional teams ship on-brand at speed.',
+          head: 'Owned design across both the product and the brand — for a compliance company trusted by 30,000+ businesses worldwide.',
           body: [
-            'Designed campaign systems — type, color, photography rules, layout templates — for seasonal launches across NA, EMEA and APAC. Reduced creative-team turnaround from 3 weeks to 4 days.'
+            'Led marketing and app design simultaneously at the world's largest FDA compliance company — directing the public-facing site and the core SaaS platform used by importers and exporters across 175+ countries. Built both teams from 0, established design systems, and ensured every touchpoint — from first click to daily dashboard — felt coherent and trustworthy. weeks to 4 days.'
           ],
           kvs: [
-            ['Regions served', '3 (NA/EMEA/APAC)'],
-            ['Turnaround', '3w → 4d'],
-            ['Templates shipped', '60+'],
-            ['Brand audits passed', '100%']
+            ['TEAM GREW', '0 → 4 designers'],
+            ['FUNCTIONS LED', '2 (marketing + product)'],
+            ['CLIENTS', '30,000+'],
+            ['COUNTRIES', '175+']
           ]
         },
-        tags: ['Brand systems', 'Campaigns', 'Global']
+        screens: [
+          { src: 'assets/registrar.png', label: 'Marketing · /site/redesign' },
+        ],
+        tags: ['Leadership', 'Marketing-design', 'Global', 'SaaS']
       }
     ],
     code: [
@@ -564,7 +570,7 @@
   // BRANDS MARQUEE
   // ====================================================================
   function initMarquee() {
-    const list = ['Crocs', 'Under Armour', 'Agora', 'Craftsy', 'Lectric eBikes', 'Regis Corp', 'Caris', 'Burke', 'Tag Heuer'];
+    const list = ['Crocs', 'Under Armour', 'Agora', 'Craftsy', 'Lectric eBikes', 'Regis Corp', 'Caris', 'Burke', 'Meals on Wheels'];
     const seq = [...list, ...list];
     const mq = document.getElementById('marquee');
     mq.innerHTML = seq.map(b =>
