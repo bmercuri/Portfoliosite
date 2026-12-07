@@ -582,6 +582,46 @@
   }
 
   // ====================================================================
+  // TESTIMONIALS
+  // ====================================================================
+  const TESTIMONIALS = [
+    {
+      quote: "One of Ben's biggest strengths as a manager is the way he successfully navigates that line of guiding someone and ensuring they feel supported and equipped with all the necessary tools to succeed, but also stepping back and letting them grow and stand on their own with their work and decisions.",
+      attr: 'UX/UI Designer · direct report, Agora Data'
+    },
+    {
+      quote: "I was impressed by his ability to design simple solutions for complex user problems. He is a valuable team player and goes out of his way to help lead towards a common goal of creating great user experiences.",
+      attr: 'Tech Lead · worked together, Agora Data'
+    },
+    {
+      quote: "I've worked closely with Ben on multiple projects over the years and have always been impressed with his design skills, strategic thinking, and collaborative approach to UI/UX.",
+      attr: 'VP, Bertram Capital · worked together'
+    }
+  ];
+
+  let testimonialIndex = 0;
+
+  function renderTestimonial() {
+    const t = TESTIMONIALS[testimonialIndex];
+    document.getElementById('testimonial-quote').textContent = t.quote;
+    document.getElementById('testimonial-attr').textContent = t.attr;
+    document.querySelectorAll('.testimonial-dots button').forEach((b, i) => {
+      b.classList.toggle('on', i === testimonialIndex);
+    });
+  }
+
+  function initTestimonial() {
+    const dots = document.getElementById('testimonial-dots');
+    TESTIMONIALS.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Show recommendation ' + (i + 1));
+      b.addEventListener('click', () => { testimonialIndex = i; renderTestimonial(); });
+      dots.appendChild(b);
+    });
+    renderTestimonial();
+  }
+
+  // ====================================================================
   // FOOTER DATE
   // ====================================================================
   function initFooterDate() {
@@ -600,6 +640,7 @@
     initPlayground();
     renderWork();
     initMarquee();
+    initTestimonial();
     initFooterDate();
   });
 })();
