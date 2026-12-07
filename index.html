@@ -10,58 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- ============ PASSWORD GATE ============ -->
-  <script>
-    if (!document.cookie.includes('portfolio-auth=true')) document.documentElement.classList.add('locked');
-  </script>
-  <style>
-    #gate { display: none; }
-    html.locked body > *:not(#gate) { display: none !important; }
-    html.locked #gate {
-      display: flex; position: fixed; inset: 0; z-index: 9999;
-      align-items: center; justify-content: center;
-      background: #111; font-family: monospace;
-    }
-    #gate .gate { display: flex; flex-direction: column; gap: 12px; text-align: center; }
-    #gate p { color: #d2ff4a; font-size: 13px; letter-spacing: .15em; margin: 0; }
-    #gate input {
-      background: transparent; border: 1px solid #d2ff4a; color: #d2ff4a;
-      padding: 10px 16px; outline: none; text-align: center;
-      font-family: monospace; font-size: 14px;
-    }
-    #gate button {
-      background: #d2ff4a; color: #111; border: none; padding: 10px;
-      cursor: pointer; font-family: monospace; font-size: 14px;
-    }
-    #gate .error { color: #ff4a4a; font-size: 12px; letter-spacing: .1em; display: none; }
-  </style>
 </head>
 <body>
-
-  <div id="gate">
-    <div class="gate">
-      <p>ENTER PASSWORD</p>
-      <input id="pw" type="password" />
-      <button onclick="check()">→</button>
-      <span class="error" id="err">INCORRECT</span>
-    </div>
-  </div>
-  <script>
-    function check() {
-      const val = document.getElementById('pw').value;
-      if (val === '2026Portfolio') {
-        document.cookie = 'portfolio-auth=true; max-age=604800; path=/';
-        document.documentElement.classList.remove('locked');
-      } else {
-        document.getElementById('err').style.display = 'block';
-      }
-    }
-    document.getElementById('pw').addEventListener('keydown', e => {
-      if (e.key === 'Enter') check();
-    });
-    if (document.documentElement.classList.contains('locked')) document.getElementById('pw').focus();
-  </script>
-
 
   <!-- ============ NAV ============ -->
   <nav class="nav">
