@@ -212,7 +212,9 @@
           head: 'From one designer to a team of seven, shipping fintech at scale.',
           body: [
             'Inherited a single-designer team. Defined the hiring rubric, recruited 6 designers across product and brand, and stood up the rituals — weekly crits, monthly portfolio reviews, quarterly research debriefs — that kept us shipping quality work as we tripled in headcount.',
-            'Partnered with the CPO and VP Engineering to rebuild the planning loop. Designers now sit in roadmap conversations from day one rather than receiving tickets.'
+            'Partnered with the CPO and VP Engineering to rebuild the planning loop. Designers now sit in roadmap conversations from day one rather than receiving tickets.',
+            'The negotiation that mattered: when leadership weighed which features to prioritize, I made the case for grounding those calls in direct customer conversations rather than stakeholder assumptions alone. Bringing real customer evidence into the room gave us a shared, more honest basis for the roadmap — it turned "this matters because we think so" into "here\'s what customers actually told us," which made it easier for everyone to align on what to protect and what to cut.',
+            'What I\'d do differently: negotiate for one more round next time — getting working prototypes in front of users before handing validated ideas to engineering, so we were testing not just what mattered to customers, but how it should actually work, before build time was spent on it.'
           ],
           kvs: [
             ['Team grown', '1 → 7'],
