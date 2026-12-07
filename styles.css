@@ -38,6 +38,8 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+html { overflow-x: clip; }
+
 body {
   min-height: 100vh;
   overflow-x: hidden;
@@ -875,4 +877,9 @@ footer {
   .contact-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
   .nav-inner { grid-template-columns: 1fr auto; }
+  .work-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .work-tabs button { padding: 14px 8px; }
+  .work-tabs button:nth-child(2n) { border-right: none; }
+  .work-tabs button:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .pg-code { white-space: normal; }
 }
