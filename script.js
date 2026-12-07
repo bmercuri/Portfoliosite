@@ -279,7 +279,8 @@
         narrative: {
           head: 'Admin tooling for a B2B portal: users, roles, bundles, scopes.',
           body: [
-            'Redesigned the permissions surface so non-technical admins can compose roles from preset bundles without ever seeing a JSON schema. Built two view modes — chips for quick scanning, matrix for power users.'
+            'It would have been easy to just modernize PlayPortal\'s existing permissions screen — same mental model, fresh coat of paint, ship what\'s always shipped. But the real stakes were Burke\'s order entry team: the reps actually placing custom playground orders through the app needed the right access and visibility to do their job without friction, not a one-size-fits-all permissions model inherited from how it had always worked. I pushed leadership to design around that — building for the order entry team\'s actual efficiency, not familiarity — so admins could compose roles for reps without ever touching a JSON schema. The two view modes (chips for quick scanning, a matrix for power users) exist because the people managing those permissions think differently depending on how deep they are in the process, not because that\'s what the old tool had.',
+            'What I\'d do differently: get data capture in place earlier. The chips/matrix split was the right call on strong qualitative signal from the order entry team, but I\'d have instrumented real usage from day one — validating which reps and admins actually needed which view with behavior, not just our best read of who needed what.'
           ],
           kvs: [
             ['Personas', 'Admin · Rep · Firm'],
