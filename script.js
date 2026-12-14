@@ -207,7 +207,7 @@
     leadership: [
       {
         id: 'agora', idx: '01', title: 'Built the design org at Agora',
-        role: 'Head of Design', meta: '2022 — 2024',
+        role: 'Product Design Manager', meta: 'Jan 2022 — Sept 2023',
         narrative: {
           head: 'From one designer to a team of four, shipping fintech at scale.',
           body: [
@@ -231,7 +231,7 @@
       },
       {
         id: 'mealsonwheels', idx: '02', title: 'Cross-functional product build at Meals on Wheels',
-        role: 'Lead UX', meta: '2026',
+        role: 'Design Manager', meta: '2026 · Allata',
         narrative: {
           head: 'Pairing PM, Eng, Research and Design so tightly the seams disappeared.',
           body: [
@@ -254,7 +254,7 @@
     product: [
       {
         id: 'myhealth', idx: '03', title: 'MyHealth by Caris — patient portal',
-        role: 'Design Director', meta: '2025 — Built with Claude',
+        role: 'Design Manager', meta: '2026 · Allata',
         narrative: {
           head: 'A secure portal for genetic screening patients to track samples end-to-end.',
           body: [
@@ -275,7 +275,7 @@
       },
       {
         id: 'burke', idx: '04', title: 'Burke PlayPortal — Roles & Permissions',
-        role: 'Design Engineer', meta: '2025 — Built with Claude',
+        role: 'Design Director', meta: '2024 — Present · Sefia Consulting',
         narrative: {
           head: 'Admin tooling for a B2B portal: users, roles, bundles, scopes.',
           body: [
@@ -299,7 +299,7 @@
     marketing: [
       {
         id: 'lectric', idx: '05', title: 'Lectric eBikes — DTC funnel rework',
-        role: 'Sr. Marketing Designer', meta: '2021',
+        role: 'Lead Product Designer', meta: '2015 — 2021 · Bertram Capital',
         narrative: {
           head: 'Redesigned the configurator + checkout for a $500M DTC brand.',
           body: [
@@ -319,11 +319,11 @@
       },
       {
         id: 'Registrar', idx: '06', title: 'Registrar Corp — design leadership',
-        role: 'Design Director', meta: '2019 — 2022',
+        role: 'Lead Product Designer', meta: '2015 — 2021 · Bertram Capital',
         narrative: {
           head: 'Owned design across both the product and the brand — for a compliance company trusted by 30,000+ businesses worldwide.',
           body: [
-            'Led marketing and app design simultaneously at the worlds largest FDA compliance company — directing the public-facing site and the core SaaS platform used by importers and exporters across 175+ countries. Built both teams from 0, established design systems, and ensured every touchpoint — from first click to daily dashboard — felt coherent and trustworthy. weeks to 4 days.'
+            'Led marketing and app design simultaneously at the world\'s largest FDA compliance company — directing the public-facing site and the core SaaS platform used by importers and exporters across 175+ countries. Built both teams from 0, established design systems, and ensured every touchpoint — from first click to daily dashboard — felt coherent and trustworthy.'
           ],
           kvs: [
             ['TEAM GREW', '0 → 4 designers'],
