@@ -51,12 +51,6 @@
       if (k.startsWith('--')) root.style.setProperty(k, v);
     });
     currentTheme = name;
-    const accent = t['--accent'];
-    if (playgroundState) {
-      playgroundState.color = accent;
-      renderPlaygroundPreview();
-      renderPlaygroundCode();
-    }
   }
 
   function initTweaks() {
@@ -90,114 +84,6 @@
       panel.hidden = !panel.hidden;
     });
     closeBtn.addEventListener('click', () => { panel.hidden = true; });
-  }
-
-  // ====================================================================
-  // HERO PLAYGROUND
-  // ====================================================================
-  const SWATCHES = ['#d2ff4a', '#ff9e7c', '#7cc4ff', '#c79dff', '#f5f5f5'];
-
-  const playgroundState = {
-    tab: 'preview',
-    color: THEMES.void['--accent'],
-    size: 14,
-    glow: true,
-    count: 0
-  };
-
-  function initPlayground() {
-    const tabsRoot = document.getElementById('pg-tabs');
-    tabsRoot.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-pg-tab]');
-      if (!btn) return;
-      const tab = btn.dataset.pgTab;
-      playgroundState.tab = tab;
-      tabsRoot.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
-      document.querySelectorAll('[data-pg-panel]').forEach(p => {
-        p.style.display = p.dataset.pgPanel === tab ? '' : 'none';
-      });
-    });
-
-    const sw = document.getElementById('swatches');
-    SWATCHES.forEach(hex => {
-      const b = document.createElement('button');
-      b.className = 'swatch' + (hex === playgroundState.color ? ' on' : '');
-      b.style.background = hex;
-      b.setAttribute('aria-label', 'color ' + hex);
-      b.dataset.swatch = hex;
-      b.addEventListener('click', () => {
-        playgroundState.color = hex;
-        sw.querySelectorAll('.swatch').forEach(s => s.classList.toggle('on', s.dataset.swatch === hex));
-        renderPlaygroundPreview();
-        renderPlaygroundCode();
-      });
-      sw.appendChild(b);
-    });
-
-    const sizeSlider = document.getElementById('size-slider');
-    sizeSlider.addEventListener('input', (e) => {
-      playgroundState.size = Number(e.target.value);
-      document.getElementById('size-val').textContent = playgroundState.size + 'px';
-      renderPlaygroundPreview();
-      renderPlaygroundCode();
-    });
-
-    const glowToggle = document.getElementById('glow-toggle');
-    glowToggle.addEventListener('click', () => {
-      playgroundState.glow = !playgroundState.glow;
-      glowToggle.classList.toggle('on', playgroundState.glow);
-      glowToggle.setAttribute('aria-checked', String(playgroundState.glow));
-      document.getElementById('glow-val').textContent = playgroundState.glow ? 'true' : 'false';
-      renderPlaygroundPreview();
-      renderPlaygroundCode();
-    });
-
-    const demoBtn = document.getElementById('demo-btn');
-    demoBtn.addEventListener('click', () => {
-      playgroundState.count += 1;
-      document.getElementById('demo-count').textContent = playgroundState.count;
-      updateCodeStrip();
-    });
-
-    renderPlaygroundPreview();
-    renderPlaygroundCode();
-    updateCodeStrip();
-  }
-
-  function renderPlaygroundPreview() {
-    const btn = document.getElementById('demo-btn');
-    if (!btn) return;
-    btn.style.background = playgroundState.color;
-    btn.style.borderColor = playgroundState.color;
-    btn.style.fontSize = playgroundState.size + 'px';
-    btn.style.boxShadow = playgroundState.glow
-      ? `0 0 24px -4px ${playgroundState.color}`
-      : 'none';
-    document.querySelectorAll('.swatch').forEach(s => {
-      s.classList.toggle('on', s.dataset.swatch === playgroundState.color);
-    });
-  }
-
-  function renderPlaygroundCode() {
-    const pre = document.getElementById('pg-code-pre');
-    if (!pre) return;
-    pre.innerHTML =
-      '&lt;Button\n' +
-      '  <span class="at">color</span>=<span class="st">"' + playgroundState.color + '"</span>\n' +
-      '  <span class="at">size</span>={' + playgroundState.size + '}\n' +
-      '  <span class="at">glow</span>={' + playgroundState.glow + '}\n' +
-      '  <span class="at">onClick</span>={() =&gt; ship()}\n' +
-      '&gt;\n' +
-      '  Ship it\n' +
-      '&lt;/Button&gt;';
-  }
-
-  function updateCodeStrip() {
-    const el = document.getElementById('pg-code-strip');
-    if (!el) return;
-    const c = playgroundState.count;
-    const touch = Math.round(playgroundState.size * 1.2);
-    el.textContent = `// rendered live · ${c} click${c !== 1 ? 's' : ''} · ${touch}px touch target`;
   }
 
   // ====================================================================
@@ -637,7 +523,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme('void');
     initTweaks();
-    initPlayground();
     renderWork();
     initMarquee();
     initTestimonial();
