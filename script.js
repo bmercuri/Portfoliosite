@@ -311,6 +311,23 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  function thumbHTML(item) {
+    if (item.screens && item.screens[0]) {
+      return `<img src="${esc(item.screens[0].src)}" alt="" />`;
+    }
+    if (item.code) {
+      return `<span class="code-mark">{ }</span>`;
+    }
+    return '';
+  }
+
+  function findTab(id) {
+    for (const key of Object.keys(WORK)) {
+      if (WORK[key].some(i => i.id === id)) return key;
+    }
+    return null;
+  }
+
   function colorize(text) {
     if (!text) return '';
     const patterns = [
@@ -420,6 +437,7 @@
             <div class="work-item${isOpen ? ' open' : ''}" data-id="${item.id}">
               <div class="work-row" data-row="${item.id}" role="button" tabindex="0">
                 <div class="idx">${esc(item.idx)}</div>
+                <div class="work-thumb">${thumbHTML(item)}</div>
                 <div class="title">${esc(item.title)}</div>
                 <div class="role">${esc(item.role)}</div>
                 <div class="meta">${esc(item.meta)}</div>
@@ -518,6 +536,24 @@
   }
 
   // ====================================================================
+  // FEATURED CASE STUDY LINK
+  // ====================================================================
+  function initFeaturedLink() {
+    const link = document.getElementById('featured-link');
+    if (!link) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tab = findTab('agora');
+      if (!tab) return;
+      workState.tab = tab;
+      workState.open = 'agora';
+      renderWork();
+      const row = document.querySelector('.work-row[data-row="agora"]');
+      if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // ====================================================================
   // BOOT
   // ====================================================================
   document.addEventListener('DOMContentLoaded', () => {
@@ -526,6 +562,7 @@
     renderWork();
     initMarquee();
     initTestimonial();
+    initFeaturedLink();
     initFooterDate();
   });
 })();
